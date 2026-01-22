@@ -1,0 +1,36 @@
+services:
+  devcontainer-fastapi:
+    build:
+      context: .
+      dockerfile: Dockerfile.local
+    container_name: devcontainer-fastapi
+    volumes:
+      - .:/apps
+    environment:
+      - PYTHONUNBUFFERED=1
+    stdin_open: true
+    tty: true
+    networks:
+      - default-net
+  postgres:
+    image: postgres:17
+    container_name: postgres
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=fastapi_db
+    networks:
+      - default-net
+    ports:
+      - 5432:5432
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  default-net:
+    driver: bridge
+    external: true

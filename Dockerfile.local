@@ -1,0 +1,16 @@
+# Use Microsoft's Python dev container image
+FROM mcr.microsoft.com/devcontainers/python:3.14
+
+# Set working directory
+WORKDIR /apps
+
+# Copy requirements file
+COPY Pipfile Pipfile.lock ./
+
+# Install Python dependencies
+RUN pip install pipenv && pipenv install --system --deploy --dev
+
+# Copy the entire project
+COPY . .
+
+CMD ["sleep", "infinity"]

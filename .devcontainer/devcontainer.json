@@ -1,0 +1,15 @@
+{
+    "name": "FastAPI Projects",
+    "dockerComposeFile": "../docker-compose.yml",
+    "service": "fastapi-service",
+    "workspaceFolder": "/apps",
+    "customizations": {
+      "vscode": {
+        "extensions": [
+          "ms-python.python",
+          "anysphere.cursorpyright"
+        ]
+      }
+    }
+  }
+  

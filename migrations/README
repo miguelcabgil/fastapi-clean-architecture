@@ -1,0 +1,48 @@
+# Database Migrations
+
+This project uses Alembic for database migrations with SQLModel.
+
+## Alembic Commands
+
+```bash
+# Generate a new migration (autogenerate from model changes)
+pipenv run alembic revision --autogenerate -m "description of changes"
+
+# Apply all pending migrations
+pipenv run alembic upgrade head
+
+# Rollback the last migration
+pipenv run alembic downgrade -1
+
+# Rollback all migrations
+pipenv run alembic downgrade base
+
+# Show current migration version
+pipenv run alembic current
+
+# Show migration history
+pipenv run alembic history
+
+# Show pending migrations
+pipenv run alembic history --indicate-current
+```
+
+## Constraint Naming Conventions
+
+All database constraints follow these naming patterns (configured in `env.py`):
+
+| Constraint Type   | Pattern                                              | Example                        |
+|-------------------|------------------------------------------------------|--------------------------------|
+| Primary Key       | `pk_{table_name}_{column_name}`                      | `pk_users_id`                  |
+| Foreign Key       | `fk_{table_name}_{referred_table_name}_{column_name}`| `fk_orders_users_user_id`      |
+| Unique Constraint | `uq_{table_name}_{column_name}`                      | `uq_users_email`               |
+| Index             | `ix_{table_name}_{column_name}`                      | `ix_users_email`               |
+| Check Constraint  | `ck_{table_name}_{constraint_name}`                  | `ck_users_status`              |
+
+## Adding New Models
+
+1. Create your model in `src/infra/models/`
+2. Export it from `src/infra/models/__init__.py`
+3. Run `pipenv run alembic revision --autogenerate -m "add model_name table"`
+4. Review the generated migration in `migrations/versions/`
+5. Apply with `pipenv run alembic upgrade head`
